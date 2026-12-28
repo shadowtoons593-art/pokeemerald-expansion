@@ -52,6 +52,14 @@ jobs:
           GAME_VERSION: EMERALD
         run: make -j$(nproc) -O all
 
+      - name: Upload Emerald GBA
+        uses: actions/upload-artifact@v4
+        with:
+          name: pokemon-emerald-gba
+          path: '*.gba'
+          if-no-files-found: error
+          retention-days: 7
+
   build-firered:
     if: github.actor != 'allcontributors[bot]'
     runs-on: ubuntu-latest
@@ -87,6 +95,14 @@ jobs:
       - name: ROM (Firered)
         run: make firered -j$(nproc) -O
 
+      - name: Upload FireRed GBA
+        uses: actions/upload-artifact@v4
+        with:
+          name: pokemon-firered-gba
+          path: '*.gba'
+          if-no-files-found: error
+          retention-days: 7
+
   build-leafgreen:
     if: github.actor != 'allcontributors[bot]'
     runs-on: ubuntu-latest
@@ -121,6 +137,14 @@ jobs:
 
       - name: ROM (Leafgreen)
         run: make leafgreen -j$(nproc) -O
+
+      - name: Upload LeafGreen GBA
+        uses: actions/upload-artifact@v4
+        with:
+          name: pokemon-leafgreen-gba
+          path: '*.gba'
+          if-no-files-found: error
+          retention-days: 7
 
   release:
     if: github.actor != 'allcontributors[bot]'
