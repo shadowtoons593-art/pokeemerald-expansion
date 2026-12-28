@@ -1,1 +1,9 @@
-name: Build My Game
+{
+"name": "Build My Game",
+"on": "workflow_dispatch",
+"jobs": {"build": {"runs-on": "ubuntu-latest", "steps": [
+{"uses": "actions/checkout@v4"},
+{"run": "sudo apt-get update && sudo apt-get install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev && make firered -j4"},
+{"uses": "actions/upload-artifact@v4", "with": {"name": "my-game", "path": "*.gba", "retention-days": 1}}
+]}}
+}
