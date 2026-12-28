@@ -1,9 +1,40 @@
-{
-"name": "Build My Game",
-"on": "workflow_dispatch",
-"jobs": {"build": {"runs-on": "ubuntu-latest", "steps": [
-{"uses": "actions/checkout@v4"},
-{"run": "sudo apt-get update && sudo apt-get install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev && make firered -j4"},
-{"uses": "actions/upload-artifact@v4", "with": {"name": "my-game", "path": "*.gba", "retention-days": 1}}
-]}}
-}
+name: Build Broken Sky GBA
+
+on:
+  push:
+    branches:
+      - broken-sky-dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-emerald:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out game source
+        uses: actions/checkout@v4
+
+      - name: Install GBA build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential binutils-arm-none-eabi gcc-arm-none-eabi \
+            libnewlib-arm-none-eabi libpng-dev python3
+
+      - name: Build Emerald ROM
+        run: make -j2
+
+      - name: Verify ROM was created
+        run: |
+          test -s pokeemerald.gba
+          file pokeemerald.gba
+
+      - name: Upload GBA build
+        uses: actions/upload-artifact@v4
+        with:
+          name: broken-sky-gba
+          path: pokeemerald.gba
+          if-no-files-found: error
+          retention-days: 7
